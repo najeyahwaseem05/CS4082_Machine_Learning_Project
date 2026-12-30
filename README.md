@@ -1,88 +1,60 @@
-# README.md
+# Hospital Readmission Prediction
 
-# CS4082 Machine Learning Project
+Predicting which diabetic patients will be readmitted to hospital within 30 days.
 
-This repository contains the full source code, notebooks, and documentation for my CS4082 Machine Learning project. The project is structured into multiple phases, covering literature review, data preprocessing, baseline modeling, model-centric improvements, and evaluation.
+![Class distribution](images/class_distribution.png)
 
----
+## Overview
 
-## 📁 Repository Structure
-MLProjectPhase1_LiteratureReview.pdf  
-MLProjectPhase2_DataPreprocessingandEDA.ipynb  
-MLProjectPhase3_BaselineModelsTraining.ipynb  
-MLProjectPhase4_ModelCentricImprovement.ipynb  
-MLProjectPhase5_Evaluation&Interpretability.ipynb  
-MLProjectPoster.pdf
-requirements.txt  
-README.md  
+The project uses 71,515 patient encounters from the Diabetes 130-US Hospitals dataset (1999 to 2008). Only about 9% of patients were readmitted within 30 days, so a model can look accurate while missing nearly all of them. The work covers five phases, from literature review to final evaluation, and handles the imbalance with SMOTE, class weighting and threshold tuning.
 
----
+## Key results
 
-## 🌐 Project Website
-The project portfolio website is hosted on my teammate’s GitHub account.
+Six models were compared in Phase 3: Logistic Regression, Decision Tree, Naive Bayes, Random Forest, KNN and XGBoost. XGBoost was then tuned and tested on held-out data in Phase 5:
 
-**Website Repository:**  
-https://github.com/Nafeesa-Mahek/MLprojecct--Website--portfolio.git
+| Model | Accuracy | Recall | Precision | F1 | AUC-ROC |
+|---|---|---|---|---|---|
+| **XGBoost, threshold tuned** | 0.77 | **0.36** | 0.16 | **0.22** | **0.63** |
+| Adversarial condition model | 0.91 | 0.01 | 0.22 | 0.01 | 0.60 |
+| Baseline model | 0.91 | 0.00 | 1.00 | 0.00 | 0.59 |
 
-**Live Website:**  
-https://nafeesa-mahek.github.io/MLprojecct--Website--portfolio/
+- The baseline reached 91% accuracy but found only 1 of the 944 readmitted patients. The tuned model found 344.
+- Recall and precision are still low, so this is a study of the problem and not a tool for clinical use.
 
-This repository (mine) contains the main project codebase, experiments, notebooks, and history.
+![Phase 5 test results](images/phase5_test_comparison.png)
 
----
+## Tools used
 
-## 📘 Project Phases
+Python, pandas, scikit-learn, XGBoost, imbalanced-learn (SMOTE), Matplotlib, Seaborn, Jupyter
 
-### Phase 1 — Literature Review
-Summary of prior work, problem framing, and justification of chosen ML approaches.  
-File: `MLProjectPhase1_LiteratureReview.pdf`
+## What is in the repo
 
-### Phase 2 — Data Preprocessing & EDA
-- Data cleaning  
-- Handling missing values  
-- Feature engineering  
-- Exploratory visualizations  
-File: `MLProjectPhase2_DataPreprocessingandEDA.ipynb`
+| Folder | Contents |
+|---|---|
+| `notebooks/` | Phase 2 preprocessing, Phase 3 baselines, Phase 4 improvements, Phase 5 evaluation |
+| `data/` | The dataset as a zip file |
+| `reports/` | Phase 1 literature review and final presentation |
+| `images/` | Charts from the notebooks |
 
-### Phase 3 — Baseline Models
-- Logistic Regression  
-- Decision Trees  
-- KNN  
-- Baseline performance metrics  
-File: `MLProjectPhase3_BaselineModelsTraining.ipynb`
+## How to run it
 
-### Phase 4 — Model-Centric Improvements
-- Hyperparameter tuning  
-- Feature selection  
-- Model optimization  
-File: `MLProjectPhase4_ModelCentricImprovement.ipynb`
-
-### Phase 5 — Evaluation & Interpretability
-- Final model evaluation  
-- Confusion matrices  
-- SHAP / feature importance  
-File: `MLProjectPhase5_Evaluation&Interpretability.ipynb`
-
----
-
-## ▶️ Running the Project
-
-### 1. Clone the repository
-bash
+```bash
 git clone https://github.com/najeyahwaseem05/CS4082_Machine_Learning_Project.git
 cd CS4082_Machine_Learning_Project
-
-### 2. Install Dependencies
-pip install -r requirements.txt
-
-### 3. Open the notebooks
+pip install -r requirements.txt xgboost imbalanced-learn
 jupyter notebook
+```
 
-## 👥 Contributors
-Najeyah Waseem 
-Nafeesa Mahek 
-Sarah Asabaee 
-Sarah Imran 
+Unzip the dataset in `data/` and run the notebooks in phase order. They were written in Google Colab and read files from Google Drive, so update the file paths first.
 
-## 📄 License
-This project is for academic use under the CS4082 - Machine Learning course requirements.
+## Project website
+
+[View the project website](https://nafeesa-mahek.github.io/MLprojecct--Website--portfolio/), hosted by Nafeesa Mahek.
+
+## Team
+
+Najeyah Waseem, Nafeesa Mahek, Sarah Alsebae and Sara Imran.
+
+## Course and licence
+
+CS4082 Machine Learning, Effat University, Spring 2026. Shared for academic and portfolio use.
